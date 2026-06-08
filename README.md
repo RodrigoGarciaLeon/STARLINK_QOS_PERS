@@ -186,20 +186,7 @@ El `.tex` toma las figuras de `../ANALISIS_DATOS/FIGS/` y de `IMAGES/`
 (definido en `\graphicspath`), por lo que compila dentro de la estructura
 del repositorio sin ajustes.
 
-## 5. Convención de nombres
-
-El repositorio sigue **MAYÚSCULAS con separador `_`** para directorios,
-documentos, scripts y datos. Las extensiones se mantienen en minúscula
-(`.py`, `.m`, `.tex`, `.csv`, …), que es la convención universal. Al
-renombrar el código se actualizaron todas las referencias internas para que
-nada se rompa: los `import` de Python (`from CONFIG import …`), las rutas de
-lectura/escritura de los scripts MATLAB, el `\graphicspath` y los
-`\includegraphics` del informe, y las rutas del *job* `launchd`. El nombre de
-los ficheros de figura generados por los scripts (p. ej.
-`03_posthoc_Hora_x_Meteo.pdf`) se conserva tal cual los produce MATLAB para
-garantizar la correspondencia exacta entre script, figura e informe.
-
-## 6. Qué NO está en el repositorio (y por qué)
+## 5. Qué NO está en el repositorio (y por qué)
 
 - **`.env` con la API key de RIPE Atlas** — secreto; vive solo en local.
   Usa `ENV_EXAMPLE.txt` como plantilla.
@@ -209,7 +196,7 @@ garantizar la correspondencia exacta entre script, figura e informe.
 - **Artefactos de compilación de LaTeX** (`.aux`, `.log`, …) — se regeneran
   con `latexmk`; el PDF final sí está incluido.
 
-## 7. Fuentes y referencias principales
+## 6. Fuentes y referencias principales
 
 - **WetLinks**: Laniewski et al., *WetLinks: A Large-Scale Longitudinal
   Starlink Dataset with Contiguous Weather Data*, TMA 2024.

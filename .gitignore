@@ -45,3 +45,6 @@ DATOS_WETLINKS/PREPROCESSED_DATA/
 .DS_Store
 *.tmp
 *~
+
+# --- Config local del agente (no versionar) ---
+.claude/
