@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1012950,
+    "country_code": "AR",
+    "description": "TEM - Argentina",
+    "asn_v4": 14593,
+    "address_v4": "143.105.136.141",
+    "asn_v6": null,
+    "address_v6": null
+  },
+  {
+    "id": 619,
+    "country_code": "AT",
+    "description": "Wippelsach 55",
+    "asn_v4": 14593,
+    "address_v4": "209.198.159.240",
+    "asn_v6": 14593,
+    "address_v6": "2a0d:3341:edba:2400:220:4aff:febf:ff7d"
+  },
+  {
+    "id": 3916,
+    "country_code": "GB",
+    "description": "Llain-yr-Esgob",
+    "asn_v4": 14593,
+    "address_v4": "145.224.66.106",
+    "asn_v6": 14593,
+    "address_v6": "2a0d:3344:28b:ce08:280:a3ff:fe91:3c0b"
+  },
+  {
+    "id": 28911,
+    "country_code": "BG",
+    "description": "Sarnegor (airmax, probe)",
+    "asn_v4": 14593,
+    "address_v4": "145.224.108.219",
+    "asn_v6": null,
+    "address_v6": null
+  },
+  {
+    "id": 60812,
+    "country_code": "BJ",
+    "description": "home",
+    "asn_v4": 14593,
+    "address_v4": "143.105.211.203",
+    "asn_v6": null,
+    "address_v6": "fd00:86f1:874e:4208:da58:d7ff:fe03:57a"
+  },
+  {
+    "id": 1013071,
+    "country_code": "BR",
+    "description": "Probe hosted on Milk-V Duo S (Starlink)",
+    "asn_v4": 14593,
+    "address_v4": "153.67.103.70",
+    "asn_v6": 14593,
+    "address_v6": "2803:9810:b23d:9400:e34f:710f:557e:f434"
+  },
+  {
+    "id": 61631,
+    "country_code": "CA",
+    "description": "starlink-ottawa",
+    "asn_v4": 14593,
+    "address_v4": "143.105.195.198",
+    "asn_v6": 14593,
+    "address_v6": "2605:59c8:38e0:c010:da58:d7ff:fe03:b3a"
+  },
+  {
+    "id": 15483,
+    "country_code": "CL",
+    "description": "Starlink - Pailahueque",
+    "asn_v4": 14593,
+    "address_v4": "98.97.129.88",
+    "asn_v6": 14593,
+    "address_v6": "2803:9810:322c:bf08:6666:b3ff:fed1:3432"
+  }
+]

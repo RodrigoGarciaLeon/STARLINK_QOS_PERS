@@ -1,0 +1,274 @@
+% ============================================================
+%  Plantilla LaTeX — Caso de Estudio PERS
+%  Máster Universitario en Tecnologías de la Telecomunicación
+%  Basada en Template_entrega_I.docx
+% ============================================================
+\documentclass[9pt,letterpaper]{article}
+
+% ---- Codificación y lengua ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% ---- Fuente Times New Roman ----
+\usepackage{newtxtext,newtxmath}
+
+% ---- Geometría de página ----
+\usepackage[
+  letterpaper,
+  top    = 0.70in,
+  bottom = 0.70in,
+  left   = 0.65in,
+  right  = 0.65in,
+  headheight = 28pt,
+  headsep    = 18pt
+]{geometry}
+
+% ---- Cabecera / pie de página ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{%
+  \fontsize{7}{8}\selectfont
+  PLANIFICACIÓN Y EXPLOTACIÓN DE REDES Y SERVICIOS,\\
+  MÁSTER UNIVERSITARIO EN TECNOLOGÍAS DE LA TELECOMUNICACIÓN
+}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---- Columnas ----
+\usepackage{multicol}
+\setlength{\columnsep}{0.5in}
+
+% ---- Drop caps ----
+\usepackage{lettrine}
+\renewcommand{\LettrineFontHook}{\scshape}
+
+% ---- Títulos de sección ----
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalsize\centering}
+  {\Roman{section}.}{0.4em}
+  {\MakeUppercase}
+\titlespacing*{\section}{0pt}{6pt plus 2pt minus 1pt}{3pt}
+
+\titleformat{\subsection}
+  {\normalsize\itshape}
+  {\Alph{subsection}.}{0.4em}
+  {}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt minus 1pt}{2pt}
+
+% ---- Párrafos y sangría ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+
+% ---- Interlineado ----
+\usepackage{setspace}
+\setstretch{1.05}
+
+% ---- Listas ----
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=1.5em}
+
+% ---- Tablas ----
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup[table]{
+  labelsep      = period,
+  justification = centering,
+  font          = {bf, small},
+  labelfont     = {bf, sc},
+  textfont      = {bf, it},
+  position      = above,
+  skip          = 3pt
+}
+
+% ---- Bibliografía — biblatex + biber, estilo IEEE numerado ----
+\usepackage[
+  backend  = biber,
+  style    = ieee,
+  sortcites= true,
+  dashed   = false
+]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\fontsize{8}{9}\selectfont}
+\setlength{\biblabelsep}{1em}   % espacio entre [N] y el texto
+\setlength{\bibhang}{2.5em}     % sangría de líneas de continuación
+
+% ---- URLs ----
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% ---- Imagen en bio del autor ----
+\usepackage{graphicx}
+\usepackage{wrapfig}
+
+% ---- Comandos auxiliares ----
+\newcommand{\abstractkw}[2]{%
+  \noindent\textbf{\textit{#1}---}\textbf{#2}\par
+}
+
+% Heading centrado sin número (Referencias, Discusión con numeral especial)
+\newcommand{\unnumberedsection}[1]{%
+  \vspace{6pt}
+  {\centering\normalsize\scshape #1\par}
+  \vspace{3pt}
+}
+
+% ============================================================
+\begin{document}
+
+% ---- ZONA TÍTULO (1 columna) ----
+\twocolumn[
+  \begin{@twocolumnfalse}
+
+    % Título principal — grande, no negrita, como en el PDF del profesor
+    {\centering
+      {\fontsize{24}{28}\selectfont
+        Rendimiento de comunicaciones de un DAaaS\par}
+      \vspace{10pt}
+
+      % Autor, email, fecha
+      {\fontsize{11}{13}\selectfont
+        Rodrigo García León\par
+        rodrigarcia@ugr.es\par
+        16/02/2026\par}
+      \vspace{12pt}
+    }
+
+    \vspace{10pt}
+  \end{@twocolumnfalse}
+]
+
+% ============================================================
+%  CUERPO PRINCIPAL (2 columnas)
+% ============================================================
+
+% Abstract e Index Terms
+{\small
+\abstractkw{Abstract}{El objetivo de este caso de estudio es medir el
+rendimiento en las comunicaciones de un servicio web de Data Analysis as a
+Service (DAaaS) configurado como parte del proyecto de investigación
+\textit{Advanced Networkmetrics: Interpretable Machine Learning for
+Intelligent Communication Systems}
+(ANIMaLICoS, \url{https://codas.ugr.es/animalicos/es/}), financiado por el
+Ministerio de Ciencia e Innovación. Para ello, utilizaremos una combinación
+de técnicas activas y pasivas de medición. El servidor se encuentra alojado
+en la red de la Universidad de Granada, con el nombre de dominio
+\url{https://codaslab.ugr.es:8000}.}
+
+\vspace{8pt}
+\abstractkw{Index Terms}{DAaaS, delay, throughput, disponibilidad.}
+}% fin \small
+
+\vspace{14pt}
+
+
+
+% ---- SECCIÓN I ----
+\section{Descripción de Métricas y Funciones a Medir}
+
+\lettrine[lines=3, lhang=0.1, nindent=0pt]{E}{n} este caso de estudio,
+queremos determinar si el funcionamiento de la red donde tenemos alojado el
+servicio es el adecuado. Para ello, tenemos como objetivo recabar un conjunto
+de métricas:
+
+\begin{itemize}
+  \item Rendimiento: \textit{delay}, \textit{load} y \textit{throughput}.
+  \item Alcanzabilidad
+  \item Disponibilidad
+\end{itemize}
+
+Adicionalmente, mediremos la función del plano de gestión (otras funciones
+tienen más sentido cuando nos centramos en el rendimiento de la red, en lugar
+del asociado a un servicio).
+
+% ---- SECCIÓN II ----
+\section{Discusión sobre Técnias Pasivas y Activas}
+
+Vamos a utilizar una combinación de técnicas pasivas y activas para medir
+rendimiento (importante tener de ambas), alcanzabilidad y disponibilidad.
+
+% Tabla de técnicas de medición
+\begin{table}[h!]
+\caption{Detalle del conjunto de técnicas de medición}
+\label{tab:tecnicas}
+\centering
+\fontsize{7}{8}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\centering\arraybackslash\itshape}p{1.1cm}
+                |>{\centering\arraybackslash\itshape}p{1.1cm}
+                |>{\centering\arraybackslash\itshape}p{1.3cm}
+                |>{\centering\arraybackslash}p{1.1cm}
+                |>{\centering\arraybackslash}p{1.1cm}|}
+\hline
+\textbf{\textit{Métrica}} & \textbf{\textit{Herramienta}} &
+\textbf{\textit{Técnica}} & \textbf{\textit{Medida}} &
+\textbf{\textit{Fuente}} \\
+\hline
+Delay      & ping o perfSONAR & Activa, continuity-check  & Puntual y/o agregada & Prot. ICMP \\
+\hline
+Throughput & iperf3           & Activa, rendimiento       & Agregada             & Prot. ICMP/TCP/UDP \\
+\hline
+Load       & netflow          & Pasiva, flujos            & Agregada             & Prot. Netflow \\
+\hline
+Alcanzabilidad & ping o perfSONAR & Activa, continuity-check & Agregada          & Prot. ICMP \\
+\hline
+Alcanzabilidad & snmp          & Pasiva, disp. final      & Agregada             & Prot. SNMP \\
+\hline
+Disponibilidad & syslog        & Pasiva, aplicaciones     & Puntual              & \textit{Logs} \\
+\hline
+Disponibilidad & curl o perfSONAR & Activa, continuity-check & Puntual y/o agregada & Prot. HTTP/S \\
+\hline
+\end{tabular}
+\end{table}
+
+El \textit{delay} lo mediremos con el \textit{round-trip-time} obtenido de
+sondas, que realizarán un ``\textit{Continuity Check}'', con medidas puntuales
+usando el protocolo ICMP\@. A partir de la serie temporal obtenida en un
+minuto, calcularemos la media para representar el \textit{delay}. El número de
+pérdidas permitirá calcular la alcanzabilidad. La medición se realizará usando
+el comando ping integrado en un script y llamado desde crontab. Esta medida la
+complementaremos con SNMP\@.
+
+El \textit{throughput} (máximo) lo mediremos con sondas ICMP, TCP y UDP\@. Son
+medidas agregadas de rendimiento realizadas a partir de iperf3 (integrado en
+un script y llamado desde crontab).
+
+El \textit{load} lo mediremos configurando \textit{netflow} en el servidor.
+
+La disponibilidad la mediremos descargando una página del servicio. Son medidas
+puntuales utilizando el protocolo HTTP\@. También comprobaremos
+caídas/reinicios del servicio en syslog.
+
+% ---- SECCIÓN V ----
+\section{Discusión}
+
+En principio, todas las estrategias establecidas en la Tabla~\ref{tab:tecnicas}
+son razonablemente sencillas de implementar y no se esperan problemas
+relevantes~\cite{nobre2018}. Como estrategia alternativa, comprobaremos la
+viabilidad de instalar perfSONAR en el DAaaS~\cite{mizrahi2014}.
+
+% ---- REFERENCIAS ----
+\defbibheading{refshead}[Referencias]{%
+  \unnumberedsection{#1}%
+}
+\printbibliography[heading=refshead]
+
+% ---- BIOGRAFÍA DEL AUTOR ----
+\vspace{6pt}
+\setlength{\columnsep}{5pt}%
+\begin{wrapfigure}{l}{0.9in}
+  \includegraphics[width=0.9in]{images/image.png}
+\end{wrapfigure}
+\noindent\textbf{José Camacho} (Profesor MUIT) es Catedrático del Departamento
+de Teoría de la Señal, Telemática y Comunicaciones e investigador del Centro de
+Investigación en Tecnologías de la Información y la Comunicación (CITIC), ambos
+de la Universidad de Granada. Sus intereses de investigación incluyen el análisis
+exploratorio de datos, el aprendizaje automático y la inferencia estadística con
+técnicas multivariantes en diferentes dominios: bioestadística y biología
+molecular, medicina personalizada, ecología, química analítica y redes de
+comunicación.
+
+\end{document}

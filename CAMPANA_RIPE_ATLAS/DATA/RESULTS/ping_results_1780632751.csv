@@ -1,0 +1,1 @@
+timestamp,datetime_utc,hour_utc,weekday,is_weekend,probe_id,target_label,target_type,expected_asn,af,rtt_min,rtt_avg,rtt_max,jitter,n_sent,n_received,loss_pct

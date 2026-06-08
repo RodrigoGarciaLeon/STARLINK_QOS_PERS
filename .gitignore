@@ -1,0 +1,47 @@
+# ============================================================
+#  .gitignore — STARLINK_QOS_PERS
+# ============================================================
+
+# --- Secretos: NUNCA subir la API key de RIPE Atlas ---
+.env
+*.env
+CAMPANA_RIPE_ATLAS/.env
+
+# --- Entornos virtuales de Python ---
+venv/
+.venv/
+CAMPANA_RIPE_ATLAS/venv/
+
+# --- Cachés de Python ---
+__pycache__/
+*.py[cod]
+*.pyc
+
+# --- Logs de la campaña (se regeneran al ejecutar) ---
+CAMPANA_RIPE_ATLAS/DATA/*.log
+CAMPANA_RIPE_ATLAS/DATA/*.err.log
+
+# --- Artefactos de compilación LaTeX (se regeneran con latexmk) ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# --- Datos crudos de WetLinks (~700 MB, NO van a git) ---
+# Se descargan con el enlace de DATOS_WETLINKS/DOWNLOAD_LINKS.txt
+DATOS_WETLINKS/RAW_DATA/
+DATOS_WETLINKS/PREPROCESSED_DATA/
+
+# --- Temporales del sistema ---
+.DS_Store
+*.tmp
+*~

@@ -1,0 +1,16 @@
+# ============================================================
+#  Plantilla de configuración de entorno — CAMPANA_RIPE_ATLAS
+# ------------------------------------------------------------
+#  Copia este fichero como  .env  (sin extensión) en esta misma
+#  carpeta y rellena el valor real. El fichero .env está en
+#  .gitignore y NUNCA debe subirse al repositorio: contiene un
+#  secreto.
+#
+#      cp ENV_EXAMPLE.txt .env
+#      # edita .env y pega tu UUID
+# ============================================================
+
+# Clave de API de RIPE Atlas. Debe tener el permiso
+# "Schedule a new measurement" (scope measurement-create).
+# Se crea en: https://atlas.ripe.net/keys/
+ATLAS_API_KEY=00000000-0000-0000-0000-000000000000

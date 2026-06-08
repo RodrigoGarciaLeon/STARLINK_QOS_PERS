@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.pers.starlink.fetch</string>
+
+    <!-- Corre FETCH_RESULTS.py con el python del venv. WorkingDirectory
+         asegura que config.py encuentre .env y las rutas data/ relativas. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/rodrigogarcialeon/Master/Primero/Segundo_cuatri/PERS/TrabajoFinal/STARLINK_QOS_PERS/CAMPANA_RIPE_ATLAS/venv/bin/python3</string>
+        <string>/Users/rodrigogarcialeon/Master/Primero/Segundo_cuatri/PERS/TrabajoFinal/STARLINK_QOS_PERS/CAMPANA_RIPE_ATLAS/FETCH_RESULTS.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/rodrigogarcialeon/Master/Primero/Segundo_cuatri/PERS/TrabajoFinal/STARLINK_QOS_PERS/CAMPANA_RIPE_ATLAS</string>
+
+    <!-- Cada día a las 06:00 hora local. Si el Mac está dormido/apagado a
+         esa hora, launchd lo ejecuta en el siguiente arranque. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Logs para diagnosticar fallos de descarga. -->
+    <key>StandardOutPath</key>
+    <string>/Users/rodrigogarcialeon/Master/Primero/Segundo_cuatri/PERS/TrabajoFinal/STARLINK_QOS_PERS/CAMPANA_RIPE_ATLAS/DATA/launchd_fetch.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/rodrigogarcialeon/Master/Primero/Segundo_cuatri/PERS/TrabajoFinal/STARLINK_QOS_PERS/CAMPANA_RIPE_ATLAS/DATA/launchd_fetch.err.log</string>
+</dict>
+</plist>

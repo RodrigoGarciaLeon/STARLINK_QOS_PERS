@@ -1,0 +1,763 @@
+% ============================================================
+%  Informe Final — Caso de Estudio PERS
+%  Máster Universitario en Tecnologías de la Telecomunicación
+% ============================================================
+\documentclass[9pt,letterpaper]{extarticle}
+
+% ---- Codificación y lengua ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% ---- Fuente Times New Roman ----
+\usepackage{newtxtext,newtxmath}
+
+% ---- Geometría de página ----
+\usepackage[
+  letterpaper,
+  top    = 0.70in,
+  bottom = 0.70in,
+  left   = 0.65in,
+  right  = 0.65in,
+  headheight = 28pt,
+  headsep    = 18pt
+]{geometry}
+
+% ---- Cabecera / pie de página ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{%
+  \fontsize{7}{8}\selectfont
+  PLANIFICACIÓN Y EXPLOTACIÓN DE REDES Y SERVICIOS,\\
+  MÁSTER UNIVERSITARIO EN TECNOLOGÍAS DE LA TELECOMUNICACIÓN
+}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---- Columnas ----
+\usepackage{multicol}
+\setlength{\columnsep}{0.5in}
+
+% ---- Drop caps ----
+\usepackage{lettrine}
+\renewcommand{\LettrineFontHook}{\scshape}
+
+% ---- Títulos de sección ----
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalsize\centering}
+  {\Roman{section}.}{0.4em}
+  {\MakeUppercase}
+\titlespacing*{\section}{0pt}{6pt plus 2pt minus 1pt}{3pt}
+
+\titleformat{\subsection}
+  {\normalsize\itshape}
+  {\Alph{subsection}.}{0.4em}
+  {}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt minus 1pt}{2pt}
+
+% ---- Párrafos y sangría ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+
+% ---- Interlineado ----
+\usepackage{setspace}
+\setstretch{1.05}
+
+% ---- Listas ----
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=1.5em}
+
+% ---- Tablas ----
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup[table]{
+  labelsep      = period,
+  justification = centering,
+  font          = {bf, small},
+  labelfont     = {bf, sc},
+  textfont      = {bf, it},
+  position      = above,
+  skip          = 3pt
+}
+\captionsetup[figure]{
+  justification = centering,
+  font          = small,
+  labelsep      = period,
+  position      = below,
+  skip          = 4pt
+}
+
+% ---- Comillas contextuales ----
+\usepackage{csquotes}
+
+% ---- Bibliografía ----
+\usepackage[
+  backend  = biber,
+  style    = ieee,
+  sortcites= true,
+  dashed   = false
+]{biblatex}
+\addbibresource{REFERENCES.bib}
+\renewcommand*{\bibfont}{\fontsize{8}{9}\selectfont}
+\setlength{\biblabelsep}{1em}
+\setlength{\bibhang}{2.5em}
+
+% ---- URLs ----
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% ---- Nombres de \autoref en castellano ----
+\renewcommand{\tableautorefname}{Tabla}
+\renewcommand{\figureautorefname}{Figura}
+\renewcommand{\sectionautorefname}{Sección}
+\renewcommand{\subsectionautorefname}{Sección}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+
+% ---- Imágenes ----
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\graphicspath{{../ANALISIS_DATOS/FIGS/}{IMAGES/}}
+
+% ---- Gestión de floats (figuras a ancho completo, uniformes) ----
+\setcounter{topnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+
+% ---- Comandos auxiliares ----
+\newcommand{\abstractkw}[2]{%
+  \noindent\textbf{\textit{#1}---}\textbf{#2}\par
+}
+\newcommand{\unnumberedsection}[1]{%
+  \vspace{6pt}
+  {\centering\normalsize\scshape #1\par}
+  \vspace{3pt}
+}
+
+% ============================================================
+\begin{document}
+
+% ---- ZONA TÍTULO (1 columna) ----
+\twocolumn[
+  \begin{@twocolumnfalse}
+    {\centering
+      {\fontsize{24}{28}\selectfont
+        Modelado del Rendimiento y QoS en\par
+        Infraestructuras de Red Satelital LEO\par}
+      \vspace{10pt}
+      {\fontsize{11}{13}\selectfont
+        Rodrigo García León\par
+        rodrigarcia@ugr.es\par
+        \today\par}
+      \vspace{12pt}
+    }
+    \vspace{10pt}
+  \end{@twocolumnfalse}
+]
+
+% ============================================================
+%  CUERPO PRINCIPAL (2 columnas)
+% ============================================================
+{\small
+\abstractkw{Abstract}{Este caso de estudio modela el rendimiento y la Calidad
+de Servicio (QoS) de una infraestructura de red satelital de Órbita Terrestre
+Baja (LEO), la constelación Starlink de SpaceX. Se emplea una estrategia híbrida
+que combina el análisis secundario del dataset longitudinal
+WetLinks~\cite{wetlinks2024} ---$\sim$99.000 experimentos con throughput y
+meteorología co-localizada--- con una campaña activa propia sobre RIPE
+Atlas~\cite{ripeatlas} que utiliza ocho sondas distribuidas tras el ASN de
+Starlink (AS14593) para medir RTT mediante \textit{ping} hacia destinos
+intra- y extra-ASN. El análisis sigue un diseño factorial \textit{multi-way}
+analizado mediante \textbf{ANOVA univariante} con diagnóstico de asunciones,
+selección de efectos por varianza explicada (suma de cuadrados medios, MSS) y
+comparaciones \textit{posthoc}. Los resultados muestran que el
+\textit{throughput} está modulado principalmente por la lluvia, la sede y la
+hora del día, mientras que la latencia (RTT) depende abrumadoramente de la
+geografía y, en menor medida, del tipo de destino, siendo estable frente a la
+hora y el día. El \textit{jitter}, en cambio, solo depende débilmente de la
+geografía de la sonda ---sin efecto del destino ni del tiempo---, y la pérdida
+de paquetes se mantiene uniformemente muy baja (alcanzabilidad práctica del
+$\sim$100\%). Estas conclusiones acotan la viabilidad de definir Acuerdos de
+Nivel de Servicio (SLA) diferenciados para latencia y throughput.}
+
+\vspace{8pt}
+\abstractkw{Index Terms}{LEO, Starlink, QoS, latencia, throughput, jitter,
+RIPE Atlas, WetLinks, diseño de experimentos, ANOVA, SLA.}
+}% fin \small
+
+\vspace{14pt}
+
+% ---- SECCIÓN I ----
+\section{Descripción de Métricas y Funciones a Medir}
+
+\lettrine[lines=3, lhang=0.1, nindent=0pt]{E}{n} este caso de estudio
+caracterizamos el rendimiento y la calidad de servicio de la constelación
+Starlink. El conjunto de métricas de interés es:
+
+\begin{itemize}
+  \item Rendimiento: \textit{latencia} (RTT), \textit{throughput} (descarga y
+  subida) y \textit{jitter}.
+  \item Tasa de pérdida de paquetes.
+  \item Alcanzabilidad y disponibilidad.
+\end{itemize}
+
+Adicionalmente analizamos la función del plano de gestión, estudiando la
+correlación entre variables ambientales (meteorología) y temporales (franja
+horaria) con las métricas de rendimiento. Este aspecto es especialmente
+relevante en redes LEO, donde la topología dinámica ---con satélites orbitando
+a $\sim$27.000~km/h y ejecutando \textit{handovers} continuos--- y la
+propagación en bandas Ku/Ka impactan directamente en la QoS.
+
+% ---- SECCIÓN II ----
+\section{Discusión sobre Técnicas Pasivas y Activas}
+
+Empleamos una combinación de técnicas activas (medición controlada inyectando
+tráfico de sonda) y aprovechamiento de medidas activas ya recolectadas
+(WetLinks), según la \autoref{tab:tecnicas}.
+
+\begin{table}[!htbp]
+\caption{Detalle del conjunto de técnicas de medición}
+\label{tab:tecnicas}
+\centering
+\fontsize{7}{8}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\centering\arraybackslash\itshape}p{1.5cm}
+                |>{\centering\arraybackslash\itshape}p{1.5cm}
+                |>{\centering\arraybackslash\itshape}p{1.1cm}
+                |>{\centering\arraybackslash}p{1.1cm}
+                |>{\centering\arraybackslash}p{1.0cm}|}
+\hline
+\textbf{\textit{Métrica}} & \textbf{\textit{Herramienta}} &
+\textbf{\textit{Técnica}} & \textbf{\textit{Medida}} &
+\textbf{\textit{Fuente}} \\
+\hline
+Latencia (RTT)  & WetLinks + RIPE Atlas & Activa, continuity-check & Puntual/agreg. & ICMP \\
+\hline
+Throughput      & WetLinks (iperf3)     & Activa, rendimiento      & Agregada       & UDP \\
+\hline
+Jitter          & Derivado ping         & Activa, continuity-check & Agregada       & ICMP \\
+\hline
+Pérdida paq.    & WetLinks + RIPE Atlas & Activa, continuity-check & Agregada       & ICMP \\
+\hline
+Alcanzabilidad  & RIPE Atlas            & Activa, continuity-check & Agregada       & ICMP \\
+\hline
+\end{tabular}
+\end{table}
+
+La \textit{latencia} se mide como \textit{round-trip-time} (RTT) a partir de
+sondas ICMP. WetLinks~\cite{wetlinks2024} aporta $\sim$140.000 mediciones
+realizadas cada 3~minutos durante 6 meses (octubre 2023 -- marzo 2024) desde dos
+ubicaciones europeas, de las que derivamos también el \textit{jitter} (variación
+del retardo entre mediciones consecutivas) y la pérdida de paquetes. El
+\textit{throughput} se obtiene de las pruebas iperf3 de descarga/subida del
+mismo dataset.
+
+Para introducir diversidad geográfica y control experimental sobre el diseño,
+complementamos el dataset observacional con una campaña activa propia sobre
+RIPE Atlas. La plataforma dispone de sondas que anuncian conectividad a través
+del ASN Starlink SPACEX-STARLINK (AS14593)~\cite{ripeatlas}, sobre las que
+programamos \textit{measurements} de \textit{ping} sin necesidad de antena
+propia. La campaña añade una variación sistemática de \textbf{tipo de destino}
+(\textit{intra-ASN} frente a \textit{extra-ASN}) que WetLinks no instrumenta.
+Trabajos recientes validan este enfoque para caracterizar Starlink desde el
+exterior del operador~\cite{mohan2024,michel2024}.
+
+% ---- SECCIÓN III ----
+\section{Diseño del Experimento: Respuestas, Factores y Niveles}
+
+El estudio se articula en dos sub-experimentos complementarios sobre las
+respuestas de QoS, modeladas como funciones de un conjunto de factores
+temporales, ambientales y de red (\autoref{tab:factores}):
+
+\begin{itemize}
+  \item \textbf{F1 — Hora del día} (cualitativo, fijo, \textit{nuisance}): 4
+  niveles separados por 6~h (00, 06, 12, 18), para capturar la variabilidad
+  diurna asociada a la carga de red y la geometría orbital.
+  \item \textbf{F2 — Día de la semana} (cualitativo, fijo, \textit{nuisance}):
+  2 niveles, \textit{laboral} (lun--vie) y \textit{fin de semana} (sáb--dom).
+  \item \textbf{F3 — Condición meteorológica} (cualitativo, fijo,
+  \textit{nuisance}): 2 niveles, \textit{seco} (lluvia $\le$~0{,}1~mm) frente a
+  \textit{lluvia} ($>$~0{,}1~mm), de la estación Froggit co-localizada con la
+  terminal en WetLinks~\cite{wetlinks2024}.
+  \item \textbf{F4 — Localización/sonda} (cualitativo, aleatorio,
+  \textit{bloque}): las 2 sedes de WetLinks (Enschede, Osnabrück) y, en la
+  campaña RIPE, 8 sondas sobre AS14593 en distintas regiones~\cite{ripeatlas}.
+  \item \textbf{F5 — Tipo de destino} (cualitativo, fijo, \textit{factor de
+  diseño}): 2 niveles, \textit{intra-ASN} (servidor dentro de AS14593) frente a
+  \textit{extra-ASN} (servidor en otro ASN del mismo continente), exclusivo de
+  la campaña RIPE para aislar el efecto del \textit{peering} de Starlink.
+\end{itemize}
+
+\begin{table}[!htbp]
+\caption{Detalle de respuestas, factores y niveles}
+\label{tab:factores}
+\centering
+\fontsize{7}{8}\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\centering\arraybackslash\itshape}p{1.15cm}
+                |>{\centering\arraybackslash\itshape}p{1.35cm}
+                |>{\centering\arraybackslash}p{2.0cm}
+                |>{\centering\arraybackslash}p{1.4cm}|}
+\hline
+\textbf{\textit{Respuesta}} & \textbf{\textit{Fuente}} &
+\textbf{\textit{Factores}} & \textbf{\textit{Obs.}} \\
+\hline
+Throughput & WetLinks & F1, F2, F3, F4 (sede) & 98.973 \\
+\hline
+RTT & RIPE Atlas & F1, F2, F5 + F4 (probe, bloque) & 663 \\
+\hline
+Jitter & RIPE Atlas & F1, F2, F5 + F4 (probe, bloque) & 663 \\
+\hline
+Pérdida & WetLinks / RIPE & F1--F4 / F1, F2, F5 + F4 & 98.971 / 663 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Aleatoriedad, Réplicas y Blocking}
+
+\textbf{Aleatoriedad:} los factores temporales F1 (hora) y F2 (día) no son
+aleatorizables ---su valor lo fija el reloj--- por lo que se tratan como
+bloques garantizando observaciones en fechas independientes. En la campaña RIPE
+se aleatoriza el orden en que cada sonda ejecuta los niveles de F5 y la
+selección de sondas dentro del pool de AS14593.
+
+\textbf{Réplicas:} la componente observacional (WetLinks) aporta varios órdenes
+de magnitud de réplicas por celda gracias a su muestreo de 3~min durante
+6 meses; la campaña activa (RIPE) recoge varias réplicas por celda a lo largo
+de la ventana de 9 días, evitando contabilizar \textit{pings} consecutivos
+autocorrelados como unidades independientes.
+
+\textbf{Blocking:} el diseño no es factorial completo porque WetLinks no
+instrumenta F5 y RIPE no dispone de meteorología nativa (F3). De ahí los dos
+sub-experimentos: \mbox{F1$\times$F2$\times$F3$\times$F4} sobre WetLinks y
+\mbox{F1$\times$F2$\times$F5} con F4 (sonda) como bloque sobre RIPE. El factor
+sonda/sede se trata como bloque para aislar variabilidad de hardware, ISP local
+y geografía.
+
+% ---- SECCIÓN IV ----
+\section{Ejecución del Experimento}
+
+\textbf{WetLinks.} Partimos de los ficheros preprocesados
+\texttt{analysis\_data} de cada sede (Enschede y Osnabrück), que agregan por
+experimento el throughput iperf3 y las variables Froggit. Tras descartar experimentos con
+iperf3 fallido (campos vacíos) y throughput nulo o imposible, retenemos
+\textbf{98.973} de los 116.956 experimentos brutos. La respuesta es el
+throughput de descarga en Mbps; los factores F1--F4 se derivan del
+\textit{timestamp} y de la columna de lluvia. El reparto resultante está
+balanceado en hora ($\sim$25k por franja) y muy desbalanceado en meteorología
+(87.439 seco / 11.534 lluvia), reflejo natural del clima.
+
+\textbf{Campaña RIPE Atlas.} Se ejecutó una campaña controlada de 9 días
+(ventana 2026-05-30 -- 2026-06-08) sobre 8 sondas \texttt{Connected} en AS14593,
+distribuidas en AT, GB, CL, BG, BJ, CA, AR y BR. Cada sonda emitió \textit{ping}
+ICMP cada $\sim$6~h (alineado con F1) hacia tres destinos: dos \textit{anchors}
+extra-ASN (Cambridge y Washington, EE.UU.) y un destino \textit{intra-ASN}
+(\textit{backbone} Starlink, vía IPv6). La campaña se monitorizó diariamente
+mediante un \textit{script} automático que verificó completitud, sondas mudas y
+pérdida; alcanzó un 95\% de completitud (665 \textit{runs}) sin sondas muertas.
+Tras eliminar dos medidas sin RTT válido se obtienen \textbf{663} observaciones.
+El destino intra-ASN solo es alcanzable por 5 de las 8 sondas (las que anuncian
+IPv6 hacia el \textit{backbone}), lo que introduce un desbalance considerado en
+el análisis.
+
+% ---- SECCIÓN V ----
+\section{Análisis de Datos}
+
+El análisis sigue el procedimiento univariante en cuatro pasos: (1)~visualización
+exploratoria; (2)~ANOVA con diagnóstico de residuos y transformación
+\textit{solo si es necesaria}; (3)~selección de efectos significativos
+ordenados por su \textbf{relevancia práctica (porcentaje de varianza explicada,
+vía suma de cuadrados / MSS)} en lugar del F-ratio; y (4)~comparaciones
+\textit{posthoc} (\texttt{multcompare}, Tukey-Kramer) únicamente sobre los
+términos significativos. La implementación se realiza en MATLAB con
+\texttt{anovan}/\texttt{multcompare}, y todos los resultados se contrastan de
+forma independiente con \texttt{parglm} de la \textit{MEDA
+Toolbox}~\cite{Camacho2015MEDA}, que no asume normalidad. El cálculo de varianza es el apropiado para
+diseños desbalanceados. Ambos motores arrojan resultados coincidentes.
+
+\subsection{Throughput (WetLinks)}
+
+La \autoref{fig:wl-box} muestra los \textit{boxplots} del throughput por factor
+en escala logarítmica. El diagnóstico de residuos del modelo con interacciones
+dobles indica que la respuesta \textbf{en crudo} ya cumple las asunciones
+(skewness $=-0{,}007$, kurtosis $=2{,}99$; criterios $[-0{,}5;0{,}5]$ y
+$[2;6]$), por lo que ---siguiendo el principio de mínima manipulación del
+dato--- \textbf{no se aplica ninguna transformación}; de hecho la transformación
+logarítmica empeoraba notablemente la normalidad. El gráfico cuantil-cuantil
+(QQ-plot) de los residuos (\autoref{fig:wl-qq}) confirma el cumplimiento de la
+asunción al alinearse con la recta normal.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{WETLINKS/01_boxplots.pdf}
+\caption{WetLinks --- \textit{boxplots} del throughput (Mbps, escala log) por
+cada factor.}
+\label{fig:wl-box}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.84\linewidth]{WETLINKS/02_qqplot.pdf}
+\caption{WetLinks --- QQ-plot de los residuos (throughput en crudo): buen ajuste
+a la recta normal.}
+\label{fig:wl-qq}
+\end{figure}
+
+Con $n\approx99$k observaciones, casi todos los términos son estadísticamente
+significativos, por lo que la lectura correcta es por \textbf{tamaño de efecto}.
+La \autoref{tab:anova-wl} ordena los términos por varianza explicada: los
+efectos dominantes son \textbf{Meteo (2{,}69\%), Sede (2{,}03\%) y Hora
+(1{,}68\%)}. La \textbf{lluvia} es el principal modulador ambiental del
+throughput ---la atenuación por lluvia degrada el enlace Ku/Ka---, en
+línea con el hallazgo del trabajo original de WetLinks~\cite{wetlinks2024}. La
+hora introduce variación diurna por carga de red. El día de la semana y todas
+las interacciones, aunque en su mayoría significativas, son de magnitud
+despreciable. El 87{,}7\% de varianza residual evidencia la elevada
+variabilidad intrínseca del enlace LEO (handovers, congestión instantánea,
+geometría orbital) no explicada por estos factores.
+
+\begin{table}[!htbp]
+\caption{ANOVA del throughput (WetLinks), ordenado por \% de varianza}
+\label{tab:anova-wl}
+\centering
+\fontsize{7.5}{9}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Término} & \textbf{\% Var} & \textbf{F} & \textbf{p-valor} \\
+\midrule
+Meteo (lluvia/seco) & 2{,}69 & 3030 & $\approx 0$ \\
+Sede                & 2{,}03 & 2288 & $\approx 0$ \\
+Hora                & 1{,}68 & 631  & $\approx 0$ \\
+Hora $\times$ Día   & 0{,}12 & 43{,}8 & 2{,}8e--28 \\
+Día                 & 0{,}10 & 108  & 2{,}3e--25 \\
+Meteo $\times$ Sede & 0{,}06 & 62{,}1 & 3{,}3e--15 \\
+Hora $\times$ Meteo & 0{,}03 & 12{,}1 & 6{,}6e--08 \\
+Hora $\times$ Sede  & 0{,}02 & 6{,}26  & 3{,}0e--04 \\
+Día $\times$ Sede   & $\sim$0 & 0{,}55 & 0{,}46 (n.s.) \\
+Día $\times$ Meteo  & $\sim$0 & 0{,}07 & 0{,}79 (n.s.) \\
+\midrule
+Error               & 87{,}7 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El análisis \textit{posthoc} (Tukey-Kramer) sobre los \emph{cuatro factores
+principales significativos} (\autoref{fig:ph-hora} y~\autoref{fig:ph-2niv})
+confirma un throughput mediano mayor en condiciones \textit{secas} que con
+\textit{lluvia}, en Osnabrück frente a Enschede, y en la franja de las 06~h
+frente a las 18~h; todos los intervalos de confianza aparecen sin solape dado el
+gran número de observaciones.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{WETLINKS/03_posthoc_Hora.pdf}
+\caption{WetLinks --- \textit{posthoc} del factor Hora: máximo throughput hacia
+las 06~h y mínimo hacia las 18~h.}
+\label{fig:ph-hora}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{WETLINKS/03_posthoc_Meteo.pdf}\\[2pt]
+\includegraphics[width=0.92\linewidth]{WETLINKS/03_posthoc_Sede.pdf}\\[2pt]
+\includegraphics[width=0.92\linewidth]{WETLINKS/03_posthoc_Dia.pdf}
+\caption{WetLinks --- \textit{posthoc} de los factores de dos niveles: Meteo
+(seco $>$ lluvia), Sede (Osnabrück $>$ Enschede) y Día.}
+\label{fig:ph-2niv}
+\end{figure}
+
+Más interesante es el comportamiento de las \textbf{interacciones
+significativas}. La \autoref{fig:wl-ph-hd} (Hora$\times$Día) revela el patrón
+diurno del throughput: el máximo se alcanza en torno a las 06~h y el mínimo
+sobre las 18~h, de forma consistente entre días laborables y fines de semana
+---es decir, el efecto horario apenas cambia con el tipo de día---. Las restantes
+interacciones significativas (Figuras~\ref{fig:wl-ph-hm}--\ref{fig:wl-ph-ms})
+confirman que la ventaja del estado seco y de Osnabrück se mantiene en todas las
+franjas horarias, sin inversiones de signo.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{WETLINKS/03_posthoc_Hora_x_Dia.pdf}
+\caption{WetLinks --- \textit{posthoc} de la interacción Hora$\times$Día: patrón
+diurno (máximo a las 06~h, mínimo a las 18~h) estable entre laboral y fin de
+semana.}
+\label{fig:wl-ph-hd}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{WETLINKS/03_posthoc_Hora_x_Meteo.pdf}
+\caption{WetLinks --- \textit{posthoc} de la interacción Hora$\times$Meteo.}
+\label{fig:wl-ph-hm}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{WETLINKS/03_posthoc_Hora_x_Sede.pdf}
+\caption{WetLinks --- \textit{posthoc} de la interacción Hora$\times$Sede.}
+\label{fig:wl-ph-hs}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.92\linewidth]{WETLINKS/03_posthoc_Meteo_x_Sede.pdf}
+\caption{WetLinks --- \textit{posthoc} de la interacción Meteo$\times$Sede.}
+\label{fig:wl-ph-ms}
+\end{figure}
+
+\subsection{Latencia RTT (Campaña RIPE Atlas)}
+
+Para el RTT, el diagnóstico aconseja la transformación \textbf{logarítmica}
+(\texttt{log10}), la que más reduce la asimetría (skewness $2{,}86\to1{,}55$).
+Los residuos permanecen moderadamente sesgados debido a la fuerte
+heterogeneidad geográfica entre sondas (RTT de $\sim$33~ms a $\sim$345~ms) y a
+picos puntuales de latencia; por ello la conclusión sobre el factor de diseño se
+respalda adicionalmente con \texttt{parglm}, que no
+requiere normalidad y confirma la significancia (p~$=0{,}001$). La
+\autoref{fig:ripe-box} recoge los \textit{boxplots} del RTT por factor y el
+QQ-plot de los residuos (\autoref{fig:ripe-qq}) ilustra el sesgo residual en las
+colas que justifica el respaldo con \texttt{parglm}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{RIPE/01_boxplots.pdf}
+\caption{RIPE Atlas --- \textit{boxplots} del RTT (ms, escala log) por factor; la
+sonda (geografía) domina la variabilidad.}
+\label{fig:ripe-box}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.84\linewidth]{RIPE/02_qqplot.pdf}
+\caption{RIPE Atlas --- QQ-plot de los residuos del RTT (log10): desviación en las
+colas por la heterogeneidad geográfica entre sondas.}
+\label{fig:ripe-qq}
+\end{figure}
+
+La \autoref{tab:anova-ripe} muestra que el RTT está dominado por la
+\textbf{ubicación de la sonda (93{,}1\%)}, el bloque que recoge la distancia
+geográfica al destino. El \textbf{tipo de destino es significativo}
+(p~$=2{,}1$e--5) pese a su pequeña magnitud: \textbf{comparando dentro de cada
+sonda}, el RTT medio es ligeramente \emph{mayor} en los destinos
+\textbf{intra-ASN} ($\sim$138~ms) que en los \textbf{extra-ASN} ($\sim$130~ms),
+atribuible al encaminamiento hacia el PoP interno del \textit{backbone}
+(\autoref{fig:ripe-dest}). Esta diferencia solo aparece al comparar dentro de
+cada sonda ---el destino intra-ASN únicamente lo alcanzan las cinco sondas más
+cercanas---, lo que justifica tratar la sonda como bloque. Por el contrario,
+\textbf{ni la hora ni el día afectan al RTT} (p~$>0{,}5$): a diferencia del
+throughput, la latencia de Starlink es estable frente a la franja temporal,
+hallazgo coherente con WetLinks~\cite{wetlinks2024}.
+
+\begin{table}[!htbp]
+\caption{ANOVA del RTT (RIPE Atlas, log10), ordenado por \% de varianza}
+\label{tab:anova-ripe}
+\centering
+\fontsize{7.5}{9}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Término} & \textbf{\% Var} & \textbf{F} & \textbf{p-valor} \\
+\midrule
+Probe (bloque, geografía)       & 93{,}14 & 1518   & $\approx 0$ \\
+Destino (intra/extra-ASN)       & 0{,}16  & 18{,}3 & 2{,}1e--05 \\
+Hora                            & 0{,}02  & 0{,}64 & 0{,}59 (n.s.) \\
+Hora $\times$ Destino           & 0{,}01  & 0{,}36 & 0{,}78 (n.s.) \\
+Día                             & $\sim$0 & 0{,}01 & 0{,}93 (n.s.) \\
+\midrule
+Error                          & 5{,}6   & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.9\linewidth]{RIPE/03_posthoc_Destino.pdf}
+\caption{RIPE Atlas --- \textit{posthoc} del factor Destino: intra-ASN presenta
+mayor RTT que extra-ASN, con medias significativamente distintas.}
+\label{fig:ripe-dest}
+\end{figure}
+
+El \textit{posthoc} del bloque \textbf{Probe} (\autoref{fig:ripe-probe})
+ordena las ocho sondas por su RTT mediano: desde la sonda canadiense (61631,
+$\sim$39~ms) hasta las sondas sudamericanas (1012950 en AR y 60812 en BJ,
+$\sim$230~ms), reflejando directamente la distancia al \textit{anchor} y la
+geometría de la ruta. Prácticamente todas las sondas difieren entre sí de forma
+significativa, lo que justifica su tratamiento como bloque.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{RIPE/03_posthoc_Probe.pdf}
+\caption{RIPE Atlas --- \textit{posthoc} del bloque Probe: ordenación de las ocho
+sondas por RTT mediano.}
+\label{fig:ripe-probe}
+\end{figure}
+
+\subsection{Jitter (Campaña RIPE Atlas)}
+
+El \textit{jitter} ---variación del RTT entre \textit{pings} consecutivos de
+cada \textit{run}--- se analiza con el mismo diseño que el RTT. El diagnóstico
+de residuos descarta la escala cruda (skewness $=13{,}9$) y la logarítmica, y
+selecciona la \textbf{transformación de rango} (skewness $-0{,}05$, kurtosis
+$2{,}04$), la única que normaliza una respuesta de cola muy pesada (jitter de
+$\sim$0{,}15 a $\sim$540~ms). La \autoref{tab:anova-jit} revela un patrón
+radicalmente distinto al del RTT: \textbf{únicamente la sonda es significativa}
+(9{,}6\% de varianza; $F=10{,}1$, p~$=5{,}9$e--12), resultado confirmado por el
+test de permutación de \texttt{parglm} (p~$=0{,}001$). Ni el tipo de destino, ni
+la hora, ni el día modulan el jitter (todos p~$>0{,}1$). El 87{,}8\% de varianza
+residual ---del mismo orden que el del throughput--- indica que el jitter de
+Starlink está gobernado por la variabilidad intrínseca del enlace LEO
+(\textit{handovers} cada $\sim$15~s, reconfiguración de haces y colas
+instantáneas) y solo marginalmente por la geografía.
+
+\begin{table}[!htbp]
+\caption{ANOVA del jitter (RIPE Atlas, rango), ordenado por \% de varianza}
+\label{tab:anova-jit}
+\centering
+\fontsize{7.5}{9}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Término} & \textbf{\% Var} & \textbf{F} & \textbf{p-valor} \\
+\midrule
+Probe (bloque, geografía)  & 9{,}61  & 10{,}1 & 5{,}9e--12 \\
+Hora                       & 0{,}80  & 1{,}96 & 0{,}12 (n.s.) \\
+Hora $\times$ Destino      & 0{,}61  & 1{,}50 & 0{,}21 (n.s.) \\
+Hora $\times$ Día          & 0{,}59  & 1{,}45 & 0{,}23 (n.s.) \\
+Día                        & 0{,}20  & 1{,}46 & 0{,}23 (n.s.) \\
+Destino (intra/extra-ASN)  & 0{,}07  & 0{,}54 & 0{,}46 (n.s.) \\
+Día $\times$ Destino       & $\sim$0 & 0{,}03 & 0{,}87 (n.s.) \\
+\midrule
+Error                      & 87{,}8  & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El único \textit{posthoc} pertinente es el del bloque \textbf{Probe}
+(\autoref{fig:jit-probe}): ordena las sondas por jitter mediano, pero ---a
+diferencia del RTT--- los intervalos de confianza se solapan ampliamente, lo que
+explica que la sonda explique aquí solo un 9{,}6\% (frente al 93\% en RTT).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{RIPE_JITTER/03_posthoc_Probe.pdf}
+\caption{RIPE Atlas --- \textit{posthoc} del bloque Probe para el jitter:
+ordenación de las sondas con intervalos ampliamente solapados.}
+\label{fig:jit-probe}
+\end{figure}
+
+\subsection{Pérdida de Paquetes y Alcanzabilidad}
+
+La pérdida de paquetes co-localizada de WetLinks es \textbf{muy baja}: mediana
+0\%, media $\sim$0{,}3\%, y el 70\% de los experimentos no registra pérdida
+alguna. La gran cantidad de ceros fuerza la \textbf{transformación de rango}.
+Con $n\approx99$k, Hora (0{,}16\%), Sede (0{,}05\%) y Meteo (0{,}004\%) son
+estadísticamente significativas (\autoref{tab:anova-loss}) ---y \texttt{parglm}
+las confirma por permutación---, pero su \textbf{tamaño de efecto es
+despreciable}: el 99{,}3\% de la varianza es residual. La lluvia incrementa
+levemente la pérdida media (0{,}34\% frente a 0{,}30\% en seco), coherente con la
+atenuación del enlace, pero el efecto es marginal. En la campaña RIPE Atlas la
+pérdida es \textbf{esencialmente nula}: 662 de los 663 \textit{runs} registran
+0\% de pérdida (un único \textit{run} con 33\%), lo que implica una
+alcanzabilidad práctica del $\sim$100\% e \textbf{inhabilita un ANOVA} sobre esta
+respuesta (varianza casi nula). En conjunto, la alcanzabilidad de Starlink es
+excelente y la pérdida \textbf{no constituye un factor diferenciador de QoS} en
+el rango temporal y meteorológico estudiado.
+
+\begin{table}[!htbp]
+\caption{ANOVA de la pérdida de paquetes (WetLinks, rango), ordenado por \% de
+varianza}
+\label{tab:anova-loss}
+\centering
+\fontsize{7.5}{9}\selectfont
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Término} & \textbf{\% Var} & \textbf{F} & \textbf{p-valor} \\
+\midrule
+Hora                & 0{,}16  & 52{,}1 & 1{,}3e--33 \\
+Sede                & 0{,}05  & 52{,}0 & 5{,}6e--13 \\
+Hora $\times$ Sede  & 0{,}02  & 6{,}46 & 2{,}3e--04 \\
+Meteo $\times$ Sede & 0{,}01  & 10{,}1 & 1{,}5e--03 \\
+Meteo               & $\sim$0 & 4{,}83 & 0{,}028 \\
+Día                 & $\sim$0 & 0{,}55 & 0{,}46 (n.s.) \\
+\midrule
+Error               & 99{,}3  & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- SECCIÓN VI ----
+\section{Conclusión}
+
+El análisis univariante permite extraer conclusiones claras y defendibles sobre
+la QoS de Starlink. En primer lugar, el \textbf{throughput} está gobernado por
+factores ambientales y temporales: la \textbf{lluvia} es el principal degradante,
+seguida de la \textbf{sede} y de la \textbf{hora del día}. En segundo lugar, la
+\textbf{latencia (RTT)} depende esencialmente de la \textbf{geografía} de la
+sonda y, de forma menor pero significativa, del \textbf{tipo de destino}
+(intra- vs.\ extra-ASN), mientras que es \textbf{estable frente a la hora y el
+día}. Ambos datasets coinciden en que la dimensión temporal afecta al throughput
+pero no al RTT. En tercer lugar, el \textbf{jitter} resultó gobernado únicamente
+---y de forma débil--- por la geografía de la sonda, sin dependencia del destino
+ni del tiempo, dominado por la variabilidad intrínseca del enlace LEO. Por
+último, la \textbf{pérdida de paquetes} se mantuvo uniformemente muy baja
+(alcanzabilidad práctica del $\sim$100\%), por lo que no discrimina la QoS entre
+condiciones.
+
+Estas conclusiones tienen una implicación directa para la definición de
+\textbf{SLA}: la latencia puede comprometerse con relativa confianza por ser
+temporalmente estable y dependiente de la ruta/geografía ---y la excelente
+alcanzabilidad junto a un jitter sin dependencia temporal refuerzan la viabilidad
+de SLAs de latencia y disponibilidad---, mientras que cualquier compromiso de
+throughput debe incorporar cláusulas sensibles a la meteorología y a la franja
+horaria. Como continuación natural del trabajo, sería pertinente
+ampliar la campaña RIPE para cubrir un cruce \textit{intra/extra-ASN} equilibrado
+en todas las sondas y cruzar las marcas temporales con una fuente meteorológica
+externa, habilitando un diseño factorial completo de cinco factores; asimismo, la
+fuerte correlación esperable entre métricas (RTT, jitter, pérdida) motivaría un
+análisis multivariante en un trabajo posterior.
+
+% ---- SECCIÓN VII ----
+\section{Uso de Herramientas de Inteligencia Artificial}
+
+En aras de la transparencia, se detalla el uso de asistentes de IA en este
+trabajo. Se empleó \textbf{Claude} (Anthropic) como asistente de ingeniería para
+el desarrollo del código de análisis ---\textit{scripts} de procesado de datos y
+de ANOVA en MATLAB--- y para configurar una \textbf{tarea programada} que revisó
+periódicamente las medidas de la campaña RIPE Atlas, verificando a diario su
+completitud, la presencia de sondas mudas y la pérdida de paquetes. Asimismo, se
+utilizó \textbf{Perplexity} como agente de investigación para la búsqueda y
+síntesis de fuentes (caracterización de Starlink/LEO, \textit{dataset} WetLinks y
+plataforma RIPE Atlas). En todos los casos, el autor revisó, validó e interpretó
+los resultados, siendo responsable último del contenido del informe.
+
+% ---- REFERENCIAS ----
+\defbibheading{refshead}[Referencias]{%
+  \unnumberedsection{#1}%
+}
+\nocite{Camacho2015MEDA}
+\printbibliography[heading=refshead]
+
+% ---- BIOGRAFÍA ----
+\vfill
+\setlength{\columnsep}{5pt}%
+\begin{wrapfigure}{l}{0.9in}
+  \includegraphics[width=0.9in]{image.png}
+\end{wrapfigure}
+\noindent\textbf{Rodrigo García León} (Estudiante MUIT) es alumno del Máster
+Universitario en Ingeniería de Telecomunicación de la Universidad de Granada. Sus
+intereses incluyen la electrónica aeroespacial ---a la que contribuye
+investigando en el grupo GranaSat--- y el tratamiento de señales. Entre sus
+aficiones se encuentran la tecnología, el emprendimiento y el fútbol.
+
+\end{document}

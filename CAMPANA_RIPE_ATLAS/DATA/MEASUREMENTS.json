@@ -1,0 +1,32 @@
+[
+  {
+    "target_label": "anchor-us-cambridge",
+    "target": "192.1.110.32",
+    "af": 4,
+    "type": "extra-asn",
+    "expected_asn": 11488,
+    "measurement_id": 175407206,
+    "start_time": 1780099200,
+    "stop_time": 1780876800
+  },
+  {
+    "target_label": "anchor-us-washington",
+    "target": "128.164.88.178",
+    "af": 4,
+    "type": "extra-asn",
+    "expected_asn": 11039,
+    "measurement_id": 175407208,
+    "start_time": 1780099200,
+    "stop_time": 1780876800
+  },
+  {
+    "target_label": "starlink-backbone-pop",
+    "target": "2620:134:b0ff::c2",
+    "af": 6,
+    "type": "intra-asn",
+    "expected_asn": 14593,
+    "measurement_id": 175407210,
+    "start_time": 1780099200,
+    "stop_time": 1780876800
+  }
+]
