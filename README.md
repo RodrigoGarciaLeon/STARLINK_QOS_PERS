@@ -9,8 +9,7 @@ Trabajo final de la asignatura **Planificación y Explotación de Redes y
 Servicios (PERS)**, Máster Universitario en Tecnologías de la
 Telecomunicación, Universidad de Granada. Supervisor: **Prof. José Camacho**.
 
-> **Informe final (PDF):** _añade aquí el enlace público al informe_ →
-> `[INFORME FINAL](URL_DEL_INFORME)`
+> **Informe final (PDF):** [INFORME FINAL](https://github.com/RodrigoGarciaLeon/STARLINK_QOS_PERS/blob/main/INFORME/PDF/INFORME_FINAL.pdf)
 > La versión local versionada está en
 > [`INFORME/PDF/INFORME_FINAL.pdf`](INFORME/PDF/INFORME_FINAL.pdf).
 
